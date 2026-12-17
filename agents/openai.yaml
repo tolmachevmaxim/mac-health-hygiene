@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac Health & Hygiene"
+  short_description: "Audit Mac load, startup, storage, and offload"
+  default_prompt: "Use $mac-health-hygiene to audit this Mac read-only and propose evidence-backed cleanup and offload actions."
