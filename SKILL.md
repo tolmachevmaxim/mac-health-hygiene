@@ -1,6 +1,6 @@
 ---
 name: mac-health-hygiene
-description: Audit a slow or cluttered Mac, reuse existing telemetry, inventory startup and disk waste, plan safe cleanup, and decide which background jobs belong on Linux. Use for Mac performance decay, storage pressure, stale developer worktrees, login items, or migration to a new Mac. Do not use it to delete data or disable security controls without a separate approved action.
+description: Audit a slow or cluttered Mac, reuse existing telemetry, inventory startup and disk waste, plan safe cleanup, and decide which background jobs belong on Linux. Use for Mac performance decay, storage pressure, Downloads triage, stale developer worktrees, login items, or migration to a new Mac. Do not use it to delete data or disable security controls without a separate approved action.
 ---
 
 # Mac health hygiene
@@ -44,6 +44,7 @@ For storage pressure, read [deep-cleanup.md](references/deep-cleanup.md) after t
 - For protected `iOSSimulatorRuntime` assets, use temporary Xcode and targeted `simctl` removal with SIP enabled.
 - Preserve original transcripts and verify text, indexes and byte offsets before considering any screenshot trimming.
 - For cold storage, verify encrypted backups and test recovery. Follow the ExFAT and VM safeguards.
+- For Zero-Inbox Downloads, follow [Section 8](references/deep-cleanup.md#8-zero-inbox-downloads). Leave the last 10 days untouched, isolate secrets first and verify remote copies before cleanup.
 
 ## Safe decision flow
 

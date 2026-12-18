@@ -9,6 +9,8 @@
 
 An [Agent Skill](https://agentskills.io) for diagnosing a slow Mac, finding disk usage and planning safe cleanup. The two Python scripts collect evidence. Neither performs cleanup.
 
+[Zero-Inbox Downloads](references/deep-cleanup.md#8-zero-inbox-downloads) covers weekly triage with a 10-day cooling-off window and verified uploads.
+
 ## Quick start
 
 On macOS with Git and Python 3.9 or newer, review the scripts and run the initial snapshot locally. No third-party Python packages or administrator privileges are required.
