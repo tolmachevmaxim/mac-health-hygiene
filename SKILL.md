@@ -43,7 +43,8 @@ For storage pressure, read [deep-cleanup.md](references/deep-cleanup.md) after t
 - Check hidden Codex/T3 Git checkpoints, D3DMetal shader caches, one-off backups and redundant NVM versions.
 - For protected `iOSSimulatorRuntime` assets, use temporary Xcode and targeted `simctl` removal with SIP enabled.
 - Preserve original transcripts and verify text, indexes and byte offsets before considering any screenshot trimming.
-- For cold storage, verify encrypted backups and test recovery. Follow the ExFAT and VM safeguards.
+- For cold storage, default to reversible cloud offload over deletion: explicitly ask the user which inactive files and archives to upload to Google Drive (or another approved cloud drive), verify encrypted backups and checksums, and test recovery. Follow the ExFAT and VM safeguards.
+- Look for large inactive audio and video recordings (voice memos, calls, raw media). Ask whether the user wants to keep only text, offer local transcription or OpenAI API transcription, verify the saved transcript and only then ask approval to delete the media original.
 - For Zero-Inbox Downloads, follow [Section 8](references/deep-cleanup.md#8-zero-inbox-downloads). Leave the last 10 days untouched, isolate secrets first and verify remote copies before cleanup.
 
 ## Safe decision flow

@@ -101,6 +101,8 @@ For either format, get explicit approval, archive untouched originals, verify SH
 
 ## 5. Encrypted cold storage
 
+Prefer reversible offload over permanent deletion. Before proposing removal of inactive files, old project dumps or archives, explicitly ask the user what should be uploaded to Google Drive (or another approved cloud drive) so they can always recover it later — and mention that recurring offload can be automated once approved.
+
 1. Verify the mounted destination, available space and ownership. Stage inactive data on an external drive. Write a private manifest with SHA-256 hashes and restore instructions.
 2. Compress and encrypt before upload. Keep keys separately and test decryption. Use resumable transfers to an approved private destination.
 3. Verify remote access, size and checksum. Download and restore into a separate directory and compare against the manifest. Keep both originals until recovery is proven and deletion is explicitly approved. Recheck that the source is unchanged.
@@ -142,3 +144,13 @@ Start read-only. Before any move or deletion, complete a private local ledger ou
 3. **Deduplicate locally and remotely.** Compare local SHA-256 hashes. Before uploading, compare remote size and `md5Checksum` or equivalent against the same local algorithm. Skip verified matches. For a name collision with different content, append a date suffix and ensure the new name is free. Name or size alone never proves equality.
 4. **Verify transfers.** Use 3–4 concurrent resumable uploads and checkpoint progress in the ledger. Verify each remote checksum after upload. Before removing an approved local original, verify the remote copy, test-restore complex archives and confirm the source is unchanged. Keep originals on any failure.
 5. **Trash confirmed junk only.** Show the exact list and obtain explicit approval. Move approved items to macOS Trash for 14–30 days. Never use `rm -rf` or automatically empty Trash.
+
+## 9. Audio and video recordings to text only
+
+Large or forgotten audio and video recordings (`.m4a`, `.wav`, `.mp3`, `.aac`, `.ogg`, `.flac`, `.mp4`, `.mov`, `.mkv`, voice memos, call recordings, raw screen captures) can silently consume tens of gigabytes.
+
+1. **Audit read-only.** List large or inactive media files with size, duration (if available) and mtime. Skip files open in `lsof`, active media projects and recent recordings.
+2. **Ask the user first.** Present the candidate list and explicitly ask which recordings must keep their original media, which can be offloaded to Google Drive (or another approved cloud drive), and which only need a text transcript.
+3. **Choose transcription mode.** Offer **local transcription** (e.g. local Whisper / `mlx-whisper` — keeps private audio on-device) or **cloud transcription** (e.g. OpenAI audio transcription API — faster on weaker hardware). Obtain explicit consent before uploading any recording to an external API.
+4. **Verify before deleting.** Save the transcript with source filename, date, duration and checksum. Confirm the output text is non-empty, complete and readable.
+5. **Remove originals safely.** Only after separate user approval (and after archiving the original if requested), move approved media originals to macOS Trash and re-check `df`. Never bulk-delete recordings blindly.
